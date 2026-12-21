@@ -25,7 +25,9 @@ sister repository of its own. Copy this folder, rename, and work down the checkl
 6. **Publish the same way everywhere.** Copy `templates/workflows/release.yml` into the home repository and register
    it as the trusted publisher for the part's names. (PyPI ties a publisher to a workflow file in the publishing
    repository, so this workflow is copied, not called.)
-7. **Keep a status file.** `isidium.status.toml` at the repository root, in the format in `ecosystem/`. It is how
+7. **Run the shared identity check.** Call `take-tempo-public/isidium/.github/workflows/identity.yml` from the home
+   repository's CI, with the organization's `IDENTITY_CHECK_KEY` secret.
+8. **Keep a status file.** `isidium.status.toml` at the repository root, in the format in `ecosystem/`. It is how
    the other projects learn what this one has decided and what it needs.
-8. **Linux containers only.** Builds and releases target Linux containers.
-9. **Licence.** AGPL-3.0-or-later.
+9. **Linux containers only.** Builds and releases target Linux containers.
+10. **Licence.** AGPL-3.0-or-later.
