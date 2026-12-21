@@ -1,0 +1,41 @@
+# The identity check: the owner's private identity never enters a repository's content or its commit messages.
+# It runs here on every push and pull request. Another isidium repository can call it:
+#
+#   jobs:
+#     identity:
+#       uses: take-tempo-public/isidium/.github/workflows/identity.yml@main
+#       secrets: inherit
+#
+# The forbidden terms are stored as keyed digests in tools/identity_check.py; the key is the secret
+# IDENTITY_CHECK_KEY. A pull request from a fork has no access to the key, so the check reports "skipped" there and
+# runs for real on the merged commit.
+name: identity
+on:
+  push:
+  pull_request:
+  workflow_call:
+    secrets:
+      IDENTITY_CHECK_KEY:
+        required: false
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: fetch the check
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: take-tempo-public/isidium
+          path: .isidium-check
+          sparse-checkout: tools/identity_check.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: forbid the private identity
+        env:
+          IDENTITY_CHECK_KEY: ${{ secrets.IDENTITY_CHECK_KEY }}
+        run: python3 .isidium-check/tools/identity_check.py .
