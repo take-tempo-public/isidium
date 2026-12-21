@@ -1,0 +1,14 @@
+[package]
+name = "isidium"
+version = "0.0.1"
+edition = "2024"
+description = "isidium: a library of interoperable parts with module-swappable seams. Early development; this release holds the name."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/take-tempo-public/isidium"
+homepage = "https://github.com/take-tempo-public/isidium"
+readme = "README.md"
+keywords = ["isidium", "composable", "modular"]
+categories = ["development-tools"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]

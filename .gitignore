@@ -1,0 +1,46 @@
+# local-only material
+private/
+*.local
+*.local.*
+.claude/settings.local.json
+
+# secrets — belt and braces; secrets should not exist in-tree at all
+.env
+.env.*
+*.pem
+*.key
+*_key
+*.api_key
+credentials*.json
+secrets*.json
+
+# --- session / agent scratch -------------------------------------------------
+scratchpad/
+.scratch/
+logs/
+*.log
+
+# --- python (future prototype packages) --------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+dist/
+build/
+
+# --- typescript / node -------------------------------------------------------
+node_modules/
+*.tsbuildinfo
+coverage/
+
+# --- rust (future core) ------------------------------------------------------
+target/
+
+# --- OS / editor noise -------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini

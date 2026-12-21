@@ -1,0 +1,72 @@
+# The part registry: every part of isidium, in one place.
+#
+#   summary     one sentence, used on the registries' project pages
+#   home        the repository the part is developed in today
+#   status      held       the name is held; no code yet
+#               building   being built in its home repository
+#               established  in use by at least one instance
+#   registries  where the name `isidium-<part>` is held
+#
+# The umbrella `isidium` is not a part and is not listed; it lives in umbrella/.
+# tools/reserve/build_placeholders.py builds a name-holding PyPI package for every part listed here. A part's row
+# stays; its placeholder is simply replaced on the registry by the part's first real release.
+
+[parts.store]
+summary = "The governed store: every governed document in a registry schema's form, one writer, a journal, a signature."
+home = "https://github.com/take-tempo-public/isidium-factory"
+status = "established"
+registries = ["pypi", "crates"]
+
+[parts.signer]
+summary = "The signing service for the isidium store: owner-held keys, signatures over governed documents."
+home = "https://github.com/take-tempo-public/isidium-factory"
+status = "building"
+registries = ["pypi"]
+
+[parts.factory]
+summary = "The factory: a card-driven, owner-gated build line for isidium projects."
+home = "https://github.com/take-tempo-public/isidium-factory"
+status = "established"
+registries = ["pypi"]
+
+[parts.research]
+summary = "The isidium research system: sources gathered, weighed and kept as evidence a project can cite."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.memory]
+summary = "The isidium memory part: what a system has seen and decided, kept so later work can recall it."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.governance]
+summary = "The isidium governance part: directives, their enforcement and the evidence that they held."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.security]
+summary = "The isidium security part: identities, grants and the checks at each seam between parts."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.context]
+summary = "The isidium context-management part: what enters a model's window, declared and measured; harness- and model-agnostic."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.observability]
+summary = "The isidium observability part: everything the system does, tracked and exposed to OpenTelemetry-compatible tools."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]
+
+[parts.vocab]
+summary = "The isidium vocabulary part: governed term lists, with resolving, proposing and coverage measurement."
+home = "https://github.com/take-tempo-public/isidium"
+status = "held"
+registries = ["pypi"]

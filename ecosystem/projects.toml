@@ -1,0 +1,11 @@
+# The isidium projects whose status files are read. `repo` is a public repository; the file is read from its
+# default branch.
+
+[isidium]
+repo = "take-tempo-public/isidium"
+
+[isidium-factory]
+repo = "take-tempo-public/isidium-factory"
+
+[sartor]
+repo = "take-tempo-public/sartor"

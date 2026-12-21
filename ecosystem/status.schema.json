@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/take-tempo-public/isidium/ecosystem/status.schema.json",
+  "title": "isidium project status file",
+  "type": "object",
+  "required": ["schema", "project", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "project": { "type": "string", "minLength": 1 },
+    "updated": { "type": "string", "format": "date" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "date": { "type": "string", "format": "date" },
+          "summary": { "type": "string", "minLength": 1 },
+          "ref": { "type": "string" },
+          "touches": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "opens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "summary"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1 },
+          "wants": { "enum": ["decision", "research", "build"] }
+        }
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["to", "summary", "state"],
+        "additionalProperties": false,
+        "properties": {
+          "to": { "type": "string" },
+          "summary": { "type": "string", "minLength": 1 },
+          "ref": { "type": "string" },
+          "state": { "enum": ["offered", "carried", "accepted", "declined"] }
+        }
+      }
+    }
+  }
+}

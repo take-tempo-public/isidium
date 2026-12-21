@@ -1,0 +1,14 @@
+[package]
+name = "isidium-store"
+version = "0.0.1"
+edition = "2024"
+description = "The isidium governed store: every governed document in a registry schema form, one writer, a journal, a signature. Early development; this release holds the name."
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/take-tempo-public/isidium"
+homepage = "https://github.com/take-tempo-public/isidium"
+readme = "README.md"
+keywords = ["isidium", "store", "governance"]
+categories = ["development-tools"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]

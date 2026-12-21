@@ -1,0 +1,5 @@
+# One Cargo workspace covers every Rust crate in the repository: the umbrella (`isidium`) and each
+# part's Rust implementation (`isidium-<part>`).
+[workspace]
+resolver = "3"
+members = ["umbrella/rust", "parts/*/rust"]

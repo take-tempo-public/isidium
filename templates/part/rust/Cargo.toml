@@ -1,0 +1,13 @@
+[package]
+name = "isidium-PART"
+version = "0.1.0"
+edition = "2024"
+description = "ONE SENTENCE, THE SAME AS THE REGISTRY ROW"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/take-tempo-public/isidium"
+readme = "README.md"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]

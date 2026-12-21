@@ -1,0 +1,63 @@
+# Release by trusted publishing: no long-lived registry token is stored in this repository.
+#
+# One tag releases one package in one language:
+#   <name>-py-v<version>   publishes the Python package to PyPI
+#   <name>-rs-v<version>   publishes the Rust crate to crates.io
+# <name> is `isidium` for the umbrella (umbrella/python, umbrella/rust) or a part's name, e.g. `store`
+# (parts/store/rust; parts/<name>/python once the part has a Python package here). The tag's version must equal the version in the package's manifest.
+#
+# Each job runs in its own GitHub environment, so a required reviewer gates every release. Each registry project
+# must list this repository, this workflow file (release.yml) and the environment name as a trusted publisher
+# before its first tag is pushed.
+name: release
+on:
+  push:
+    tags: ["*-py-v*", "*-rs-v*"]
+permissions: {}
+
+jobs:
+  pypi:
+    if: contains(github.ref_name, '-py-v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: build
+        run: |
+          set -eu
+          name="${GITHUB_REF_NAME%%-py-v*}"; want="${GITHUB_REF_NAME##*-py-v}"
+          if [ "$name" = isidium ]; then dir=umbrella/python; else dir="parts/$name/python"; fi
+          [ -f "$dir/pyproject.toml" ] || { echo "no Python package at $dir" >&2; exit 1; }
+          have="$(sed -n 's/^version = "\(.*\)"/\1/p' "$dir/pyproject.toml" | head -1)"
+          [ "$want" = "$have" ] || { echo "tag $want does not match $dir version $have" >&2; exit 1; }
+          uv build --out-dir dist "$dir"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  crates-io:
+    if: contains(github.ref_name, '-rs-v')
+    runs-on: ubuntu-latest
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        id: auth
+      - name: test and publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: |
+          set -eu
+          name="${GITHUB_REF_NAME%%-rs-v*}"; want="${GITHUB_REF_NAME##*-rs-v}"
+          if [ "$name" = isidium ]; then dir=umbrella/rust; else dir="parts/$name/rust"; fi
+          [ -f "$dir/Cargo.toml" ] || { echo "no crate at $dir" >&2; exit 1; }
+          have="$(sed -n 's/^version = "\(.*\)"/\1/p' "$dir/Cargo.toml" | head -1)"
+          [ "$want" = "$have" ] || { echo "tag $want does not match $dir version $have" >&2; exit 1; }
+          cargo test --manifest-path "$dir/Cargo.toml"
+          cargo publish --manifest-path "$dir/Cargo.toml"

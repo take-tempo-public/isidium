@@ -1,0 +1,11 @@
+# Root: tooling only. It ships no distribution. One uv workspace covers every Python package in the
+# repository: the umbrella (`isidium`) and each part's Python implementation (`isidium-<part>`).
+[tool.uv.workspace]
+members = ["umbrella/python", "parts/*/python"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.format]
+line-ending = "lf"

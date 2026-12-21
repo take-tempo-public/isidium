@@ -1,0 +1,51 @@
+schema = 1
+project = "isidium"
+updated = "2026-12-20"
+
+[[decisions]]
+date = "2026-12-18"
+summary = "One public repository holds the parts; isidium-factory and isidium-research stay sister repositories that depend on parts by version."
+ref = "docs/grounding.md"
+touches = ["isidium-factory", "isidium-research"]
+
+[[decisions]]
+date = "2026-12-18"
+summary = "Python first, Rust for speed and security, TypeScript for interfaces; one language-neutral contract per part; Linux containers only."
+ref = "parts/README.md"
+
+[[decisions]]
+date = "2026-12-18"
+summary = "The licence is AGPL-3.0-or-later."
+ref = "LICENSE"
+
+[[decisions]]
+date = "2026-12-18"
+summary = "The umbrella package owns the `isidium` command and runs `isidium-<part>` for each part."
+ref = "templates/part/README.md"
+touches = ["isidium-store"]
+
+[[decisions]]
+date = "2026-12-18"
+summary = "The store moves from isidium-factory into this repository when appropriate."
+ref = "parts/store/contract/README.md"
+touches = ["isidium-factory", "isidium-store"]
+
+[[opens]]
+id = "store-shared-ground"
+summary = "The store as the shared ground of an isidium instance: identities and grants for parts, a general governed write path, schemas for interests and needs."
+wants = "decision"
+
+[[opens]]
+id = "behavior-system"
+summary = "A behavior system: deterministic and model-driven, fast and slow, local and remote."
+wants = "research"
+
+[[opens]]
+id = "agent-definitions"
+summary = "Every agent defined by a templated schema that other systems can act on."
+wants = "research"
+
+[[proposals]]
+to = "isidium-factory"
+summary = "The store installs `isidium-store`; the umbrella forwards the store's verbs so the `isidium` command is unchanged for users."
+state = "offered"

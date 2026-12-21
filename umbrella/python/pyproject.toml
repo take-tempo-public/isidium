@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "isidium"
+version = "0.0.1"
+description = "isidium: a library of interoperable parts with module-swappable seams. Early development; this release holds the name."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = []
+classifiers = [
+  "Development Status :: 1 - Planning",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+
+[project.urls]
+Homepage = "https://github.com/take-tempo-public/isidium"
+Source = "https://github.com/take-tempo-public/isidium"
+Issues = "https://github.com/take-tempo-public/isidium/issues"
+
+# `isidium` is a namespace package shared with isidium-factory's distributions (isidium.store, isidium.factory,
+# isidium.signer). This distribution must therefore never ship src/isidium/__init__.py — a regular package there
+# would shadow every other portion and break `import isidium.store`. It ships one module inside the namespace. It
+# will own the `isidium` command (ruled 2026-12-18); until isidium-store hands the name over, it installs no script.
+[tool.hatch.build.targets.wheel]
+only-include = ["src/isidium/about.py"]
+sources = ["src"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/isidium/about.py", "README.md", "LICENSE", "pyproject.toml"]
